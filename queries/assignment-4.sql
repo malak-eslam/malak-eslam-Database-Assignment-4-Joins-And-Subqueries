@@ -16,3 +16,18 @@ FROM academic.Departments As d
 LEFT JOIN academic.Courses As c
 ON d.Id = c.DepartmentId
 ORDER BY Department  , Course
+
+--Task 3
+SELECT 
+      s.StudentNumber As StudentNo ,
+	  CONCAT( u.FirstName , ' ' , u.LastName ) As FullName ,
+	  u.Email ,
+	  COALESCE (u.PhoneNumber , 'Not Provided' )As Phone ,
+	  s.AdmissionDate As Admitted ,
+	  DATEDIFF (DAY , s.AdmissionDate , GETUTCDATE()) As 'Days Since Admission',
+	  s.CurrentGpa As GPA
+
+FROM [identity].[StudentProfiles] As s
+Join [identity].[Users] As u
+ON s.UserId = u.Id
+ORDER BY  Admitted DESC ,StudentNo
