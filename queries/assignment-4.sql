@@ -135,3 +135,28 @@ ORDER BY e.FinalScore DESC , StudentNo
  ON m.Id = l.ModuleId
  ORDER BY Course , m.SortOrder , l.SortOrder
 
+
+ -- Task 10
+ SELECT 
+        I.EmployeeNumber AS EmployeeNo ,
+		CONCAT(U.FirstName , ' ' , U.LastName) AS Instructor ,
+		I.AcademicTitle AS Title ,
+		C.Title AS Course ,
+		S.SectionCode AS Section ,
+		DATEDIFF(MONTH , I.HireDate , GETUTCDATE()) AS [Months of Service] ,
+       CASE
+		    WHEN SI.IsPrimary = 0 THEN 'Supporting Instructor' 
+			ELSE 'Lead Instructor'
+       END AS Responsibility
+
+ FROM [identity].[InstructorProfiles] AS I
+ JOIN [identity].[Users] AS U
+ ON I.UserId = U.Id
+ JOIN delivery.SectionInstructors AS SI
+ ON I.Id = SI.InstructorId
+ JOIN delivery.Sections AS S
+ ON SI.SectionId = S.Id
+ JOIN academic.Courses AS C
+ ON S.CourseId = C.Id
+ ORDER BY  I.HireDate , Instructor
+
