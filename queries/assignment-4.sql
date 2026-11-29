@@ -45,3 +45,21 @@ ON c.Id = m.CourseId
 WHERE c.IsActive <> 0 AND
       m.Id IS NULL
 ORDER BY 'Credit Hours' DESC , Course
+
+
+-- Task 5
+SELECT 
+      s.StudentNumber As StudentNo ,
+	  i.InvoiceNumber As Invoice ,
+	  i.TotalAmount As Total ,
+	  i.PaidAmount As Paid,
+	  i.TotalAmount - I.PaidAmount As Remaining ,
+	  i.DueAtUtc As 'Due (UTC)',
+	  DATEDIFF(Day , GETUTCDATE() , i.DueAtUtc ) As 'Days Until Due'
+FROM finance.Invoices As i
+JOIN [identity].[StudentProfiles] As s
+ON i.StudentId = s.Id
+WHERE i.PaidAmount < i.TotalAmount
+ORDER BY Remaining  DESC , Invoice 
+
+
