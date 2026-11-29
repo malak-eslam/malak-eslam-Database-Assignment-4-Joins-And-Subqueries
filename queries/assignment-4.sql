@@ -95,4 +95,23 @@ ON  t.Id = s.TermId
 WHERE c.IsActive <> 0
 ORDER BY t.StartDate DESC , Section
 
-
+-- Task 8
+SELECT
+      sp.StudentNumber As StudentNo ,
+	  CONCAT(u.FirstName , ' ' , u.LastName) As FullName ,
+	  s.SectionCode As Section ,
+	  e.EnrolledAtUtc As [Enrolled At (UTC)] ,
+	  e.FinalScore As 'Final Score' ,
+	  CASE
+		   WHEN e.FinalGrade IS NULL THEN 'Pending'
+		   ELSE e.FinalGrade
+	   END AS Grade
+FROM delivery.Enrollments As e
+JOIN [identity].[StudentProfiles] AS sp
+ON e.StudentId = sp.Id
+JOIN [identity].[Users] As u
+ON sp.UserId = u.Id
+JOIN delivery.Sections As s
+ON e.SectionId = s.Id
+ORDER BY e.FinalScore DESC , StudentNo
+ 
