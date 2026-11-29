@@ -80,5 +80,19 @@ AND p.Amount >= 500
 ORDER BY  Invoice , PaidAtUtc DESC
 
 
+-- Task 7
+SELECT
+      c.Title As Course,
+	  CONCAT(c.Code , '-' , s.SectionCode)As Section,
+	  t.Name As Term,
+	  s.Capacity As Seats,
+	  DATEDIFF(DAY , t.StartDate , t.EndDate)As [Term Length (days)]
+FROM delivery.Sections As s
+JOIN academic.Courses As c
+ON  s.CourseId = c.Id 
+JOIN delivery.AcademicTerms As t
+ON  t.Id = s.TermId 
+WHERE c.IsActive <> 0
+ORDER BY t.StartDate DESC , Section
 
 
