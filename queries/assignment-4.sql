@@ -31,3 +31,17 @@ FROM [identity].[StudentProfiles] As s
 Join [identity].[Users] As u
 ON s.UserId = u.Id
 ORDER BY  Admitted DESC ,StudentNo
+
+
+-- Task 4
+SELECT 
+       c.Code,
+	   c.Title As Course,
+	   c.CreditHours As 'Credit Hours',
+	   c.Price
+FROM academic.Courses As c
+LEFT JOIN content.CourseModules As m
+ON c.Id = m.CourseId
+WHERE c.IsActive <> 0 AND
+      m.Id IS NULL
+ORDER BY 'Credit Hours' DESC , Course
