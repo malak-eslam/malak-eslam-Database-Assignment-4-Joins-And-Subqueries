@@ -189,3 +189,36 @@ ORDER BY e.FinalScore DESC , StudentNo
  ORDER BY Course , Score DESC
 
 
+ -- Task 12
+ SELECT
+        C.Title AS Course ,
+		S.SectionCode AS Section ,
+		S.Capacity ,
+	    COUNT(CASE WHEN ES.CountsTowardCapacity = 1 THEN E.Id END) AS [Seats Taken] ,
+		S.Capacity - COUNT(CASE WHEN ES.CountsTowardCapacity = 1 THEN E.Id END) AS [Seats Left],
+	    CAST(
+              COUNT(CASE WHEN ES.CountsTowardCapacity = 1 THEN E.Id END) * 100.0
+              / NULLIF(S.Capacity, 0)
+              AS DECIMAL(10,2)
+            ) AS [Occupancy %] FROM delivery.Sections AS S
+
+ JOIN academic.Courses As C
+    ON S.CourseId = C.Id
+
+ LEFT JOIN delivery.Enrollments AS E
+    ON S.Id = E.SectionId
+
+ LEFT JOIN ref.EnrollmentStatuses AS ES
+     ON E.EnrollmentStatusId = ES.Id
+
+ WHERE C.IsActive = 1
+ GROUP BY 
+          C.Title, 
+		  S.SectionCode, 
+		  S.Capacity
+
+ HAVING COUNT(CASE WHEN ES.CountsTowardCapacity = 1 THEN E.Id END) >= 20
+
+ ORDER BY [Occupancy %] DESC , Course 
+
+
