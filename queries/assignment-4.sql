@@ -63,3 +63,22 @@ WHERE i.PaidAmount < i.TotalAmount
 ORDER BY Remaining  DESC , Invoice 
 
 
+-- Task 6
+SELECT 
+      i.InvoiceNumber As Invoice ,
+	  i.TotalAmount As 'Invoice Total' ,
+	  COALESCE(p.Amount , 00.0 ) As Payment ,
+	  p.PaidAtUtc As 'Paid At (UTC)' ,
+	  CASE
+	      WHEN p.Id IS NOT NULL THEN 'Payment Recorded'
+		  ELSE 'No Qualifying Payment'
+	  END As Status
+FROM finance.Invoices As i
+LEFT JOIN finance.Payments As p
+ON i.Id = p.InvoiceId
+AND p.Amount >= 500 
+ORDER BY  Invoice , PaidAtUtc DESC
+
+
+
+
