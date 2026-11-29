@@ -115,3 +115,23 @@ JOIN delivery.Sections As s
 ON e.SectionId = s.Id
 ORDER BY e.FinalScore DESC , StudentNo
  
+
+ -- Task 9
+ SELECT
+       c.Title AS Course ,
+	   m.Title AS Module ,
+	   l.Title AS Lesson ,
+	   COALESCE(l.EstimatedMinutes , 0 ) AS Minutes ,
+	   CASE
+	       WHEN m.Title IS NULL THEN 'Module Missing' 
+		   WHEN l.Title IS NULL THEN 'Lesson Missing'
+		   WHEN l.IsPublished = 0 THEN 'Draft'
+		   ELSE 'Ready'
+	   END AS Status
+ FROM academic.Courses AS c
+ LEFT JOIN content.CourseModules AS m
+ ON c.Id = m.CourseId
+ LEFT JOIN content.Lessons AS l
+ ON m.Id = l.ModuleId
+ ORDER BY Course , m.SortOrder , l.SortOrder
+
