@@ -222,3 +222,33 @@ ORDER BY e.FinalScore DESC , StudentNo
  ORDER BY [Occupancy %] DESC , Course 
 
 
+ -- Task 13
+ SELECT 
+        c.Code AS Code ,
+		c.Title AS Course ,
+		COUNT(CASE WHEN e.FinalScore IS NOT NULL THEN e.Id END ) AS Graded ,
+		MAX(e.FinalScore) AS Highest ,
+		MIN(e.FinalScore) AS Lowest  ,
+		AVG(e.FinalScore) AS Average ,
+		COUNT(CASE WHEN e.FinalScore >= c.PassingScore THEN e.FinalScore END) AS Passed ,
+	    COUNT(CASE WHEN e.FinalScore < c.PassingScore THEN e.FinalScore END) AS Failed 
+
+ FROM academic.Courses AS c
+ JOIN delivery.Sections AS s
+     ON c.Id = s.CourseId
+
+ JOIN delivery.Enrollments AS e
+     ON s.Id = e.SectionId
+WHERE c.IsActive = 1
+GROUP BY 
+         c.Code ,
+		 c.Title
+
+HAVING 
+      COUNT(CASE WHEN e.FinalScore IS NOT NULL THEN e.Id END ) >= 10
+	  AND
+	  AVG(e.FinalScore) >= 85
+ORDER BY Average DESC , Code
+
+
+
