@@ -280,3 +280,22 @@ GROUP BY  YEAR(E.EnrolledAtUtc) ,
 HAVING COUNT(E.Id) >= 20 
 
 ORDER BY Year , #Month 
+
+
+-- Task 15
+SELECT 
+      Code ,
+	  Title ,
+	  Price 
+
+FROM academic.Courses
+
+WHERE Price > ( 
+	            SELECT AVG(Price)
+				FROM academic.Courses
+	            WHERE IsActive = 1				 
+			  )
+	 AND IsActive = 1
+	 
+ORDER BY Price DESC , Code
+
