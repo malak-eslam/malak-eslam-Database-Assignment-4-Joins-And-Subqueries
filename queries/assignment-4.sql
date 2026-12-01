@@ -251,4 +251,32 @@ HAVING
 ORDER BY Average DESC , Code
 
 
+-- Task 14
+SELECT 
+       YEAR(E.EnrolledAtUtc) AS Year ,
+	   MONTH(E.EnrolledAtUtc) AS #Month ,
+	   DATENAME(MONTH , E.EnrolledAtUtc) AS Month , 
+	   COUNT(E.Id) AS Enrollments ,
+	   COUNT(DISTINCT P.Id) AS Students,
+	   COUNT(DISTINCT C.Id) AS Courses
 
+FROM delivery.Enrollments AS E
+JOIN delivery.Sections AS S
+     ON E.SectionId = S.Id
+
+JOIN academic.Courses AS C
+     ON S.CourseId = C.Id
+
+JOIN [identity].[StudentProfiles] AS P
+    ON E.StudentId = P.Id
+
+WHERE E.EnrolledAtUtc >= DATEFROMPARTS(YEAR(GETUTCDATE()), 1, 1)
+  AND E.EnrolledAtUtc < DATEFROMPARTS(YEAR(GETUTCDATE()) + 1, 1, 1)
+
+GROUP BY  YEAR(E.EnrolledAtUtc) ,
+     	  MONTH(E.EnrolledAtUtc)  ,
+		  DATENAME(MONTH , E.EnrolledAtUtc) 
+
+HAVING COUNT(E.Id) >= 20 
+
+ORDER BY Year , #Month 
