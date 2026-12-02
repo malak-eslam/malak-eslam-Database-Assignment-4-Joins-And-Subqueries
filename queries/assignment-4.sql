@@ -341,3 +341,26 @@ WHERE IsActive = 1
 								)
 				  ) 
 ORDER BY CreditHours DESC , Course 
+
+
+-- Task 18
+SELECT
+       D.Name AS Department ,
+	   C1.Code AS Code ,
+	   C1.Title AS Course ,
+	   C1.Price AS Price
+
+FROM academic.Courses AS C1
+JOIN academic.Departments AS D
+ON C1.DepartmentId = D.Id 
+WHERE C1.IsActive = 1
+ AND NOT EXISTS(
+                 SELECT 1
+				 FROM academic.Courses AS C2
+				 WHERE C2.IsActive = 1
+				    AND C2.DepartmentId = C1.DepartmentId 
+					AND C2.Price > C1.Price
+				)
+
+ORDER BY Department	, Course , Code
+        
