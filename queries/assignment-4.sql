@@ -317,3 +317,27 @@ WHERE CreditHours IN (
 				      ) 
   AND IsActive = 1
 ORDER BY CreditHours DESC , Price DESC , Code 
+
+
+-- Task 17
+SELECT 
+         Code,
+		 Title AS Course ,
+		 CreditHours ,
+		 Price
+
+FROM academic.Courses
+WHERE IsActive = 1
+     AND Price = (
+				   SELECT MAX(Price) 
+				   FROM academic.Courses
+			       WHERE IsActive = 1
+				   AND Price  < 
+				                (
+								   SELECT MAX(Price) 
+				                   FROM academic.Courses
+			                       WHERE IsActive = 1
+								
+								)
+				  ) 
+ORDER BY CreditHours DESC , Course 
