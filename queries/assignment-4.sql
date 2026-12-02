@@ -363,4 +363,32 @@ WHERE C1.IsActive = 1
 				)
 
 ORDER BY Department	, Course , Code
-        
+ 
+ 
+ -- Task 19 
+ SELECT 
+          D.Name AS Department,
+          COUNT(*) AS 'Graded Courses',
+          AVG(CourseAverages.CourseAverage) AS 'Department Average'
+		 
+ FROM (
+    SELECT
+        C.DepartmentId,
+        AVG(E.FinalScore) AS CourseAverage
+    FROM academic.Courses AS C
+     JOIN delivery.Sections AS S
+        ON S.CourseId = C.Id
+
+     JOIN delivery.Enrollments AS E
+        ON E.SectionId = S.Id
+
+    WHERE E.FinalScore IS NOT NULL
+    GROUP BY C.DepartmentId, C.Id
+) AS CourseAverages
+
+ JOIN academic.Departments AS D
+    ON D.Id = CourseAverages.DepartmentId
+
+GROUP BY D.Id, D.Name
+
+ORDER BY 'Department Average' DESC, Department 
