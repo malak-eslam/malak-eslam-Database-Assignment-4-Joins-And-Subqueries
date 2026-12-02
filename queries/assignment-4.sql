@@ -299,3 +299,21 @@ WHERE Price > (
 	 
 ORDER BY Price DESC , Code
 
+
+
+-- Task 16
+SELECT 
+         Code,
+		 Title AS Course ,
+		 CreditHours ,
+		 Price
+
+FROM academic.Courses
+WHERE CreditHours IN (
+				        SELECT DISTINCT TOP (2)CreditHours 
+				        FROM academic.Courses
+						WHERE IsActive = 1
+				        ORDER BY CreditHours DESC
+				      ) 
+  AND IsActive = 1
+ORDER BY CreditHours DESC , Price DESC , Code 
