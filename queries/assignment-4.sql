@@ -392,3 +392,51 @@ ORDER BY Department	, Course , Code
 GROUP BY D.Id, D.Name
 
 ORDER BY 'Department Average' DESC, Department 
+
+
+-- Task 20
+
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+
+-- Developer A
+SELECT DISTINCT
+              s.Id,
+              s.StudentNumber
+FROM [identity].[StudentProfiles] AS s
+INNER JOIN delivery.Enrollments AS e
+ON e.StudentId = s.Id
+ORDER BY s.StudentNumber, s.Id;
+
+-- Developer B
+SELECT
+ s.Id,
+ s.StudentNumber
+FROM [identity].[StudentProfiles] AS s
+WHERE EXISTS
+(
+SELECT 1
+FROM delivery.Enrollments AS e
+WHERE e.StudentId = s.Id
+)
+ORDER BY s.StudentNumber, s.Id;
+
+
+---------------
+SELECT DISTINCT s.Id, s.StudentNumber
+FROM [identity].[StudentProfiles] AS s
+INNER JOIN delivery.Enrollments AS e
+    ON e.StudentId = s.Id
+
+EXCEPT
+
+SELECT s.Id, s.StudentNumber
+FROM [identity].[StudentProfiles] AS s
+WHERE EXISTS
+(
+    SELECT 1
+    FROM delivery.Enrollments AS e
+    WHERE e.StudentId = s.Id
+);
+
+-------------------
